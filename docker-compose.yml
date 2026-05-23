@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: pbl_apd_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pbl_apd
+      POSTGRES_USER: pbl
+      POSTGRES_PASSWORD: pbl
+    ports:
+      - "5432:5432"
+    volumes:
+      - pbl_apd_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pbl -d pbl_apd"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pbl_apd_postgres:

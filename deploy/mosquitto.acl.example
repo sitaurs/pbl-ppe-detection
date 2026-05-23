@@ -1,0 +1,12 @@
+# Backend/worker user can publish commands and subscribe status/heartbeat.
+user pbl-backend
+topic readwrite pbl/sectors/+/alarm/cmd
+topic read pbl/sectors/+/alarm/status
+topic read pbl/devices/+/heartbeat
+
+# ESP32 device users should be narrowed per deployed device.
+# Example for one sector/device:
+user esp32-sector-1-alarm
+topic read pbl/sectors/1/alarm/cmd
+topic write pbl/sectors/1/alarm/status
+topic write pbl/devices/esp32-sector-1-alarm/heartbeat

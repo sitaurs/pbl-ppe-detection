@@ -1,0 +1,711 @@
+﻿RANCANG BANGUN SISTEM MONITORING KEPATUHAN APD PEKERJA PER SEKTOR BERBASIS IOT/WSN DENGAN KEAMANAN JARINGAN, PENGOLAHAN CITRA DIGITAL, ALARM SEKTORAL, DAN DASHBOARD ANALITIK
+LAPORAN PROJECT BASED LEARNING
+Disusun untuk memenuhi tugas mata kuliah terkait IoT/WSN, Pengolahan Citra Digital, Keamanan Jaringan, dan Komputasi Jaringan/Cloud
+Logo Institusi
+PLACEHOLDER: Logo institusi / kampus
+Bagian ini dapat diganti dengan gambar/diagram asli saat implementasi.
+Disusun oleh:
+Nama Mahasiswa 1        : ........................................
+Nama Mahasiswa 2        : ........................................
+Nama Mahasiswa 3        : ........................................
+Nama Mahasiswa 4        : ........................................
+Kelas / Kelompok        : ........................................
+Dosen Pengampu          : ........................................
+PROGRAM STUDI ........................................
+FAKULTAS ........................................
+NAMA INSTITUSI / UNIVERSITAS
+2025
+LEMBAR PENGESAHAN / PERSETUJUAN
+Laporan proyek ini disusun sebagai dokumen perancangan dan rencana implementasi sistem monitoring kepatuhan Alat Pelindung Diri (APD) pekerja per sektor berbasis IoT/WSN, pengolahan citra digital, keamanan jaringan, alarm sektoral, serta dashboard analitik.
+Keterangan
+Isi
+Judul Proyek
+Rancang Bangun Sistem Monitoring Kepatuhan Apd Pekerja Per Sektor Berbasis Iot/Wsn Dengan Keamanan Jaringan, Pengolahan Citra Digital, Alarm Sektoral, Dan Dashboard Analitik
+Nama Kelompok
+........................................
+Kelas
+........................................
+Mata Kuliah
+........................................
+Dosen Pengampu
+........................................
+Tahun Akademik
+2025/2026
+Disetujui di ........................................ pada tanggal ........................................
+Dosen Pengampu
+Ketua Kelompok
+(........................................)
+(........................................)
+KATA PENGANTAR
+Puji syukur ke hadirat Tuhan Yang Maha Esa karena atas rahmat dan karunia-Nya laporan proyek ini dapat disusun dengan baik. Laporan ini membahas perancangan sistem monitoring kepatuhan APD pekerja per sektor yang menggabungkan teknologi IoT/WSN, pengolahan citra digital, keamanan jaringan, server lokal, akses aman melalui Cloudflare Tunnel Zero Trust, alarm sektoral, serta notifikasi WhatsApp.
+Proyek ini dirancang untuk membantu proses pemantauan keselamatan kerja secara lebih cepat, otomatis, dan terukur. Sistem yang diusulkan tidak hanya mendeteksi penggunaan APD seperti helm dan rompi keselamatan, tetapi juga melakukan analisis data pelanggaran per sektor, mencatat log keamanan jaringan, serta mengaktifkan alarm hanya pada sektor tempat pelanggaran terjadi.
+Penyusunan laporan ini diharapkan dapat menjadi acuan dalam pelaksanaan proyek berbasis Project Based Learning. Penulis menyadari bahwa laporan ini masih memiliki kekurangan. Oleh karena itu, kritik dan saran yang membangun sangat diharapkan untuk penyempurnaan dokumen dan implementasi proyek ke depannya.
+...................., .................... 2025
+Penyusun
+DAFTAR ISI
+COVER ........................................................................... i
+LEMBAR PENGESAHAN / PERSETUJUAN ................................................. ii
+KATA PENGANTAR .................................................................. iii
+DAFTAR ISI ...................................................................... iv
+BAB I PENDAHULUAN ............................................................... 1
+1.1 Latar Belakang .............................................................. 1
+1.2 Identifikasi Masalah ........................................................ 2
+1.3 Rumusan Masalah ............................................................. 3
+1.4 Tujuan Proyek ............................................................... 3
+1.5 Batasan Masalah ............................................................. 4
+1.6 Manfaat Proyek .............................................................. 5
+1.7 Luaran yang Diharapkan ...................................................... 6
+BAB II TINJAUAN PUSTAKA / DASAR TEORI ........................................... 7
+2.1 Project Based Learning ...................................................... 7
+2.2 Pengolahan Citra ............................................................ 8
+2.3 IoT dan WSN ................................................................. 9
+2.4 Keamanan Jaringan ........................................................... 10
+2.5 Teknologi Pendukung ......................................................... 11
+2.6 Penelitian/Proyek Terkait ................................................... 12
+BAB III PERANCANGAN DAN METODOLOGI PROYEK ....................................... 13
+3.1 Gambaran Umum Sistem ........................................................ 13
+3.2 Analisis Kebutuhan .......................................................... 14
+3.3 Kebutuhan Hardware .......................................................... 15
+3.4 Kebutuhan Software .......................................................... 16
+3.5 Diagram Blok Sistem ......................................................... 17
+3.6 Arsitektur Sistem ........................................................... 18
+3.7 Flowchart Sistem ............................................................ 19
+3.8 Perancangan Database ........................................................ 20
+3.9 Perancangan Keamanan Jaringan ............................................... 22
+3.10 Metode Pengujian ........................................................... 23
+BAB IV RENCANA PELAKSANAAN ...................................................... 25
+4.1 Jadwal Kegiatan ............................................................. 25
+4.2 Pembagian Tugas Kelompok .................................................... 26
+4.3 Rencana Luaran .............................................................. 27
+4.4 Rencana Anggaran Biaya / RAB ................................................ 28
+DAFTAR PUSTAKA .................................................................. 29
+LAMPIRAN ........................................................................ 30
+BAB I
+PENDAHULUAN
+1.1 Latar Belakang
+Keselamatan dan kesehatan kerja merupakan aspek penting dalam kegiatan industri, konstruksi, laboratorium, pergudangan, maupun area produksi. Salah satu bentuk penerapan keselamatan kerja adalah kewajiban penggunaan Alat Pelindung Diri (APD), seperti helm keselamatan, rompi keselamatan, sepatu keselamatan, sarung tangan, dan perlengkapan lain sesuai risiko kerja. Ketidakpatuhan terhadap penggunaan APD dapat meningkatkan risiko kecelakaan, cedera, dan kerugian bagi pekerja maupun perusahaan.
+Pada praktiknya, proses pengawasan kepatuhan APD masih banyak dilakukan secara manual oleh petugas keamanan atau supervisor lapangan. Pengawasan manual memiliki beberapa kelemahan, antara lain membutuhkan tenaga manusia secara terus-menerus, rentan terhadap kelalaian, sulit menjangkau banyak sektor secara bersamaan, dan tidak selalu menghasilkan data historis yang terukur. Kondisi tersebut menjadi alasan perlunya sistem monitoring otomatis yang mampu mendeteksi pelanggaran APD secara real-time dan terintegrasi.
+Perkembangan Internet of Things (IoT) dan Wireless Sensor Network (WSN) memungkinkan perangkat kamera dan sensor dipasang pada beberapa sektor kerja. Setiap node kamera dapat mengambil citra atau video pekerja, kemudian mengirimkan data melalui jaringan lokal menuju server. Dengan adanya pengolahan citra digital, sistem dapat mengenali objek seperti manusia, helm, rompi keselamatan, atau indikator APD lainnya. Hasil deteksi tersebut dapat dijadikan dasar untuk menentukan status kepatuhan pekerja.
+Selain kemampuan deteksi, sistem juga perlu memperhatikan aspek keamanan jaringan. Node kamera yang tersebar di beberapa sektor harus diautentikasi agar hanya perangkat terdaftar yang dapat mengirim data. Komunikasi data harus diamankan melalui protokol seperti HTTPS atau MQTT over TLS. Sistem juga perlu mencatat aktivitas login, token salah, node tidak dikenal, dan status koneksi sebagai bagian dari monitoring keamanan jaringan.
+Pada proyek ini, sistem dirancang menggunakan konsep server lokal dan akses jarak jauh yang aman melalui Cloudflare Tunnel Zero Trust. Dengan pendekatan ini, dashboard monitoring dapat diakses oleh admin, dosen, atau penanggung jawab sektor tanpa membuka port secara langsung ke internet. Selain itu, sistem dilengkapi alarm sektoral, yaitu aktuator berupa buzzer, sirine, atau speaker yang aktif hanya pada sektor tempat pelanggaran terdeteksi. Dengan demikian, peringatan yang diberikan lebih tepat sasaran dan tidak mengganggu sektor lain.
+1.2 Identifikasi Masalah
+Pengawasan penggunaan APD pekerja masih banyak dilakukan secara manual sehingga kurang efektif untuk area kerja yang luas dan terbagi dalam banyak sektor.
+Pelanggaran penggunaan APD sering terlambat diketahui karena tidak ada sistem deteksi otomatis yang berjalan secara real-time.
+Data pelanggaran APD belum terdokumentasi secara rapi sehingga sulit dilakukan analisis berdasarkan sektor, waktu, dan jenis pelanggaran.
+Komunikasi data antar perangkat IoT berpotensi disadap atau dimanipulasi apabila tidak dilengkapi mekanisme keamanan jaringan.
+Perangkat atau node palsu berpotensi masuk ke jaringan dan mengirimkan data tidak valid jika tidak ada autentikasi perangkat.
+Alarm yang berbunyi secara umum dapat mengganggu area lain, sehingga diperlukan alarm sektoral yang hanya aktif di lokasi pelanggaran.
+Akses dashboard dari luar jaringan lokal membutuhkan mekanisme yang aman agar server lokal tidak terekspos langsung ke internet.
+1.3 Rumusan Masalah
+Bagaimana merancang sistem monitoring kepatuhan APD pekerja per sektor berbasis IoT dan WSN?
+Bagaimana menerapkan pengolahan citra digital untuk mendeteksi pekerja, helm, dan rompi keselamatan?
+Bagaimana menerapkan keamanan jaringan pada komunikasi antara node kamera, gateway, server lokal, dan dashboard?
+Bagaimana merancang alarm sektoral agar hanya sektor yang terjadi pelanggaran yang memberikan peringatan?
+Bagaimana merancang dashboard yang mampu menampilkan data monitoring, analisis pelanggaran, log keamanan, dan status sistem?
+Bagaimana menyediakan akses dashboard jarak jauh yang aman tanpa melakukan port forwarding langsung ke server lokal?
+1.4 Tujuan Proyek
+Membangun rancangan sistem monitoring kepatuhan APD pekerja per sektor berbasis IoT/WSN.
+Menerapkan metode pengolahan citra digital untuk mendeteksi penggunaan helm dan rompi keselamatan.
+Menerapkan mekanisme keamanan jaringan berupa autentikasi node, token atau API key, enkripsi komunikasi, whitelist device, logging, dan role access.
+Mengintegrasikan aktuator alarm sektoral sehingga peringatan hanya aktif pada sektor yang mengalami pelanggaran.
+Membuat rancangan dashboard analitik untuk menampilkan status APD, jumlah pelanggaran, grafik tren, sektor rawan, dan log keamanan jaringan.
+Menerapkan konsep akses aman melalui Cloudflare Tunnel Zero Trust agar dashboard dapat diakses jarak jauh secara terlindungi.
+1.5 Batasan Masalah
+Sistem difokuskan pada deteksi kepatuhan APD dasar berupa helm keselamatan dan rompi keselamatan.
+Lingkungan pengujian dilakukan dalam bentuk prototype atau simulasi area kerja yang dibagi menjadi beberapa sektor.
+Node kamera yang digunakan dapat berupa ESP32-CAM, kamera IP, webcam, atau Raspberry Pi Camera sesuai ketersediaan perangkat.
+Pengolahan citra dilakukan pada server lokal atau laptop sebagai edge processing, bukan sepenuhnya pada node kamera.
+Keamanan jaringan yang diterapkan mencakup autentikasi, token/API key, enkripsi komunikasi, whitelist device, dan logging akses.
+Alarm sektoral direpresentasikan dengan buzzer, speaker kecil, sirine mini, LED indikator, atau aktuator lain pada masing-masing sektor.
+Notifikasi WhatsApp dapat menggunakan API pihak ketiga atau layanan gateway pesan sesuai kebutuhan pengujian.
+Cloudflare Tunnel Zero Trust digunakan sebagai konsep akses aman dashboard jarak jauh tanpa port forwarding langsung.
+1.6 Manfaat Proyek
+Manfaat proyek dibagi menjadi manfaat bagi pengguna, pengembang, dan institusi.
+Pihak
+Manfaat
+Pekerja
+Mendapatkan peringatan langsung ketika tidak menggunakan APD lengkap sehingga dapat segera memperbaiki kepatuhan keselamatan kerja.
+Supervisor/PIC Sektor
+Memperoleh data pelanggaran secara real-time berdasarkan sektor dan waktu kejadian.
+Perusahaan/Instansi
+Memiliki dokumentasi historis kepatuhan APD dan data pendukung evaluasi keselamatan kerja.
+Pengembang/Mahasiswa
+Meningkatkan kemampuan integrasi IoT/WSN, pengolahan citra, keamanan jaringan, dashboard, dan aktuator.
+Dosen/Institusi
+Memiliki contoh penerapan Project Based Learning lintas bidang teknologi yang aplikatif.
+1.7 Luaran yang Diharapkan
+Prototype sistem monitoring kepatuhan APD pekerja per sektor.
+Node kamera atau simulasi node kamera yang mewakili beberapa sektor kerja.
+Model deteksi citra untuk mengenali pekerja, helm, dan rompi keselamatan.
+Dashboard monitoring yang menampilkan status sektor, jumlah pelanggaran, grafik analitik, histori, dan log keamanan.
+Aktuator alarm sektoral yang aktif berdasarkan sektor pelanggaran.
+Notifikasi WhatsApp kepada PIC atau penanggung jawab sektor.
+Dokumentasi perancangan sistem, database, arsitektur jaringan, metode pengujian, dan rencana pelaksanaan.
+Laporan akhir proyek dan bahan presentasi.
+BAB II
+TINJAUAN PUSTAKA / DASAR TEORI
+2.1 Project Based Learning
+Project Based Learning merupakan pendekatan pembelajaran yang menempatkan mahasiswa sebagai pelaksana proyek nyata atau semi-nyata untuk menyelesaikan suatu permasalahan. Dalam pendekatan ini, peserta didik tidak hanya mempelajari teori, tetapi juga merancang, mengimplementasikan, menguji, dan mengevaluasi solusi.
+Pada proyek ini, pendekatan Project Based Learning diterapkan melalui pengembangan sistem monitoring APD yang menggabungkan beberapa bidang, yaitu IoT/WSN, pengolahan citra digital, keamanan jaringan, komputasi jaringan/cloud, dashboard analitik, dan aktuator alarm. Kegiatan proyek mendorong mahasiswa untuk membagi tugas, melakukan riset perangkat, membuat rancangan sistem, membangun prototype, serta menyusun laporan dan presentasi hasil.
+Tahap awal: identifikasi masalah keselamatan kerja dan kebutuhan sistem.
+Tahap perancangan: menyusun diagram blok, arsitektur, flowchart, database, dan keamanan jaringan.
+Tahap implementasi: menyiapkan node kamera, server lokal, model deteksi, dashboard, dan aktuator alarm.
+Tahap pengujian: menguji deteksi APD, komunikasi jaringan, keamanan, notifikasi, dan alarm sektoral.
+Tahap evaluasi: menganalisis hasil, kendala, kelebihan, kekurangan, dan rekomendasi pengembangan.
+2.2 Pengolahan Citra
+Pengolahan citra digital adalah proses memanipulasi, menganalisis, dan mengekstraksi informasi dari gambar digital. Pada sistem monitoring APD, pengolahan citra digunakan untuk mengenali keberadaan pekerja serta perlengkapan keselamatan seperti helm dan rompi.
+Tahapan umum pengolahan citra pada proyek ini meliputi akuisisi citra, pre-processing, deteksi objek, klasifikasi status APD, penentuan sektor pelanggaran, dan penyimpanan hasil deteksi. Pre-processing dapat berupa resize citra, normalisasi, peningkatan pencahayaan, pengurangan noise, dan penyesuaian format input model.
+Metode deteksi objek dapat menggunakan pendekatan sederhana seperti segmentasi warna untuk mendeteksi rompi atau helm berwarna tertentu. Namun, untuk hasil yang lebih fleksibel, sistem dapat menggunakan model object detection seperti YOLO atau OpenCV DNN. Model ini dapat mendeteksi beberapa kelas, misalnya person, helmet, safety vest, no helmet, dan no vest.
+Tahapan
+Fungsi
+Akuisisi citra
+Mengambil gambar atau video dari kamera sektor.
+Pre-processing
+Menyiapkan citra agar sesuai dengan kebutuhan model deteksi.
+Deteksi objek
+Mendeteksi pekerja, helm, dan rompi keselamatan.
+Klasifikasi kepatuhan
+Menentukan status aman atau pelanggaran.
+Visualisasi hasil
+Menampilkan bounding box, label, confidence, dan status deteksi.
+2.3 IoT dan WSN
+Internet of Things adalah konsep penghubungan perangkat fisik ke jaringan sehingga perangkat tersebut dapat mengirim, menerima, dan memproses data. Pada sistem ini, kamera, sensor tambahan, alarm, dan server lokal merupakan bagian dari ekosistem IoT.
+Wireless Sensor Network adalah jaringan sensor nirkabel yang terdiri dari beberapa node yang tersebar pada lokasi tertentu. Setiap node dapat memiliki kamera, sensor gerak, atau sensor tambahan lain. Node tersebut mengirimkan data ke gateway atau server untuk diproses lebih lanjut.
+Dalam proyek ini, WSN diterapkan melalui pembagian area kerja menjadi beberapa sektor. Setiap sektor memiliki node kamera dan alarm sektoral. Node sektor mengirimkan data melalui Wi-Fi, HTTP, atau MQTT menuju gateway/server lokal. ID node digunakan untuk menentukan lokasi pelanggaran dan mengaktifkan alarm pada sektor yang sesuai.
+Komponen IoT/WSN
+Peran dalam Sistem
+Node kamera sektor
+Mengambil citra/video pekerja pada sektor tertentu.
+Sensor tambahan
+Mendeteksi gerakan atau kehadiran pekerja sebagai pemicu pengambilan gambar.
+Gateway/jaringan lokal
+Menghubungkan node kamera dengan server lokal.
+Server lokal
+Memproses citra, menyimpan data, dan mengatur dashboard.
+Aktuator alarm
+Memberikan peringatan pada sektor pelanggaran.
+2.4 Keamanan Jaringan
+Keamanan jaringan diperlukan untuk melindungi data dan sistem dari akses tidak sah, manipulasi data, penyadapan, serta perangkat palsu. Pada sistem berbasis IoT, jumlah perangkat yang terhubung dapat bertambah banyak sehingga risiko keamanan juga meningkat.
+Mekanisme keamanan yang dirancang meliputi autentikasi node, token atau API key, komunikasi terenkripsi, whitelist perangkat, logging dan monitoring, serta role access untuk pengguna dashboard. Autentikasi node memastikan bahwa data hanya diterima dari perangkat yang terdaftar. Enkripsi komunikasi membantu menjaga kerahasiaan dan integritas data selama proses pengiriman.
+Sistem juga menerapkan konsep akses aman dashboard jarak jauh melalui Cloudflare Tunnel Zero Trust. Dengan konsep ini, server lokal tidak perlu membuka port langsung ke internet. Pengguna yang ingin mengakses dashboard harus melalui mekanisme autentikasi sesuai kebijakan akses yang ditentukan.
+Aspek Keamanan
+Implementasi
+Autentikasi node
+Node kamera harus memiliki ID dan token yang valid.
+Enkripsi komunikasi
+Menggunakan HTTPS atau MQTT over TLS.
+Whitelist perangkat
+Hanya perangkat terdaftar yang diizinkan mengirim data.
+Logging akses
+Mencatat IP, waktu, status token, dan status koneksi.
+Role access dashboard
+Membedakan hak akses admin, dosen, PIC, dan viewer.
+Zero Trust
+Akses dashboard melalui domain aman dan autentikasi pengguna.
+2.5 Teknologi Pendukung
+Teknologi
+Keterangan Penggunaan
+ESP32-CAM / Kamera IP / Webcam
+Digunakan sebagai node kamera pada sektor kerja.
+Raspberry Pi / Laptop Server
+Digunakan sebagai server lokal dan edge processing.
+MQTT / HTTP / HTTPS
+Protokol komunikasi antara node, gateway, dan server.
+OpenCV
+Library untuk pemrosesan citra dan operasi komputer vision.
+YOLO
+Model deteksi objek untuk mengenali person, helmet, dan safety vest.
+Flask / FastAPI / Node.js
+Backend server dan API dashboard.
+MySQL / PostgreSQL / SQLite
+Database untuk menyimpan hasil deteksi dan log.
+Cloudflare Tunnel Zero Trust
+Akses aman ke dashboard lokal dari jaringan luar.
+WhatsApp Gateway API
+Mengirim notifikasi pelanggaran ke PIC sektor.
+Buzzer / Sirine / Speaker
+Aktuator alarm sektoral.
+2.6 Penelitian/Proyek Terkait
+Beberapa proyek terkait yang umum ditemukan adalah sistem deteksi APD berbasis kamera, smart surveillance, sistem absensi berbasis wajah, deteksi helm pada pengendara, monitoring area kerja, dan sistem keamanan IoT. Perbedaan proyek ini terletak pada integrasi beberapa komponen sekaligus, yaitu pembagian sektor berbasis WSN, deteksi APD, alarm sektoral, keamanan jaringan, dashboard analitik, notifikasi WhatsApp, serta akses aman melalui Cloudflare Tunnel Zero Trust.
+Proyek Terkait
+Fokus Umum
+Perbedaan dengan Proyek Ini
+Deteksi helm pekerja
+Mendeteksi helm menggunakan kamera.
+Proyek ini menambahkan sektor, alarm sektoral, keamanan jaringan, dan dashboard analitik.
+Smart surveillance
+Memantau area dengan kamera.
+Proyek ini fokus pada kepatuhan APD dan tindakan otomatis per sektor.
+Sistem IoT monitoring
+Mengirim data sensor ke dashboard.
+Proyek ini menggabungkan citra digital, autentikasi node, dan alarm.
+Dashboard keamanan jaringan
+Mencatat akses dan status perangkat.
+Proyek ini mengaitkan log keamanan dengan data pelanggaran APD.
+BAB III
+PERANCANGAN DAN METODOLOGI PROYEK
+3.1 Gambaran Umum Sistem
+Sistem yang dirancang merupakan sistem monitoring kepatuhan APD pekerja per sektor. Area kerja dibagi menjadi beberapa sektor, misalnya sektor 1, sektor 2, sektor 3, dan sektor 4. Setiap sektor memiliki node kamera yang bertugas mengambil gambar atau video pekerja. Data dari node kamera dikirim melalui jaringan lokal menuju server lokal untuk diproses.
+Server lokal melakukan edge processing berupa akuisisi data, pre-processing citra, deteksi objek, deteksi APD, klasifikasi kepatuhan, identifikasi sektor pelanggaran, dan pengambilan keputusan. Apabila pekerja terdeteksi tidak memakai APD lengkap, sistem akan mencatat pelanggaran, menampilkan data pada dashboard, mengirim notifikasi WhatsApp ke PIC sektor, dan mengaktifkan alarm sektoral hanya pada sektor yang terjadi pelanggaran.
+Akses dashboard dapat dilakukan melalui jaringan lokal maupun jarak jauh. Untuk akses jarak jauh, sistem menggunakan konsep Cloudflare Tunnel Zero Trust sehingga server lokal tetap terlindungi dan tidak perlu membuka port langsung ke internet.
+3.2 Analisis Kebutuhan
+3.2.1 Kebutuhan Fungsional
+Sistem dapat menerima input citra atau video dari node kamera pada setiap sektor.
+Sistem dapat mengenali ID node dan lokasi sektor asal data.
+Sistem dapat melakukan deteksi pekerja, helm, dan rompi keselamatan.
+Sistem dapat menentukan status APD pekerja, yaitu aman atau pelanggaran.
+Sistem dapat mengaktifkan alarm hanya pada sektor yang terjadi pelanggaran.
+Sistem dapat menyimpan hasil deteksi, bukti gambar, waktu, sektor, jenis pelanggaran, dan confidence score.
+Sistem dapat mengirim notifikasi WhatsApp kepada PIC sektor.
+Sistem dapat menampilkan dashboard monitoring dan analitik.
+Sistem dapat mencatat log keamanan jaringan, termasuk token salah, node tidak dikenal, dan status koneksi.
+Sistem dapat diakses jarak jauh melalui mekanisme aman.
+3.2.2 Kebutuhan Nonfungsional
+Sistem memiliki waktu respons yang cukup cepat untuk memberikan peringatan pelanggaran.
+Data komunikasi antar perangkat harus dilindungi dengan autentikasi dan enkripsi.
+Dashboard mudah digunakan dan menampilkan informasi penting secara ringkas.
+Sistem dapat dikembangkan untuk menambah jumlah sektor dan jenis APD.
+Database dirancang agar mampu menyimpan data historis dan mendukung analisis.
+Sistem memiliki mekanisme backup atau export data laporan jika diperlukan.
+3.3 Kebutuhan Hardware
+No
+Hardware
+Jumlah
+Fungsi
+1
+ESP32-CAM / Kamera IP / Webcam
+4 unit atau sesuai sektor
+Mengambil citra/video pekerja pada setiap sektor.
+2
+Raspberry Pi / Laptop Server
+1 unit
+Server lokal dan edge processing.
+3
+Router / Access Point
+1 unit
+Membentuk jaringan lokal IoT/WSN.
+4
+Buzzer / Sirine / Speaker
+1 unit per sektor
+Alarm sektoral ketika terjadi pelanggaran.
+5
+LED indikator merah/hijau
+Opsional
+Menampilkan status aman atau pelanggaran.
+6
+Relay module
+Opsional
+Mengendalikan sirine atau perangkat alarm.
+7
+Sensor PIR / tombol / sensor gerak
+Opsional
+Memicu kamera saat ada aktivitas.
+8
+Catu daya/adaptor
+Sesuai kebutuhan
+Menyuplai daya perangkat.
+9
+Kabel jumper dan breadboard
+Sesuai kebutuhan
+Merangkai node dan aktuator.
+3.4 Kebutuhan Software
+No
+Software
+Fungsi
+1
+Python
+Bahasa pemrograman utama untuk pemrosesan citra dan backend.
+2
+OpenCV
+Library pengolahan citra digital.
+3
+YOLOv5/YOLOv8 atau model sejenis
+Deteksi objek pekerja, helm, dan rompi keselamatan.
+4
+Flask / FastAPI / Node.js
+Membangun API server dan dashboard backend.
+5
+HTML, CSS, JavaScript / Bootstrap
+Membangun dashboard monitoring.
+6
+MySQL / PostgreSQL / SQLite
+Menyimpan data hasil deteksi dan log keamanan.
+7
+Mosquitto MQTT Broker
+Broker komunikasi IoT jika menggunakan MQTT.
+8
+Cloudflare Tunnel
+Membuka akses aman dashboard lokal melalui domain.
+9
+WhatsApp Gateway API
+Mengirim notifikasi pelanggaran.
+10
+Arduino IDE / PlatformIO
+Memprogram ESP32-CAM atau node IoT.
+3.5 Diagram Blok Sistem
+Diagram blok sistem menggambarkan hubungan antara node input per sektor, jaringan IoT/WSN, keamanan jaringan, server lokal, Cloudflare Tunnel Zero Trust, dashboard, database, notifikasi, dan alarm sektoral.
+Gambar 3.1 Diagram Blok Sistem Monitoring Kepatuhan APD Pekerja Per Sektor
+Sumber: rancangan proyek kelompok.
+3.6 Arsitektur Sistem
+Arsitektur sistem terdiri dari enam lapisan utama, yaitu input/node sektor, jaringan IoT/WSN lokal, keamanan jaringan, server lokal/edge processing, akses aman menggunakan Cloudflare Tunnel Zero Trust, serta output dan tindakan. Setiap lapisan memiliki peran tertentu agar sistem dapat bekerja secara terintegrasi.
+Lapisan input berisi kamera sektor dan sensor tambahan. Lapisan IoT/WSN dan jaringan lokal menghubungkan perangkat-perangkat tersebut ke gateway. Lapisan keamanan jaringan memastikan perangkat yang mengirim data adalah perangkat sah. Lapisan server lokal melakukan pemrosesan citra dan pengambilan keputusan. Lapisan Cloudflare Tunnel digunakan untuk akses jarak jauh. Lapisan output menampilkan data pada dashboard, menyimpan data ke database, mengaktifkan alarm sektoral, serta mengirim notifikasi WhatsApp.
+Lapisan
+Komponen
+Fungsi
+Input / Node Sektor
+Kamera sektor, sensor PIR, tombol, sensor gerak
+Mengambil data citra dan mendeteksi aktivitas pada sektor.
+IoT/WSN Lokal
+Router, Wi-Fi, MQTT/HTTP, gateway
+Menghubungkan node dengan server lokal.
+Keamanan Jaringan
+Token, API key, TLS, whitelist, logging
+Melindungi komunikasi dan menolak perangkat tidak sah.
+Server Lokal
+Backend, model deteksi, database lokal
+Memproses citra, menentukan status APD, menyimpan data.
+Cloudflare Tunnel
+Tunnel domain, Zero Trust Access
+Menyediakan akses dashboard jarak jauh yang aman.
+Output/Tindakan
+Dashboard, database, alarm, WhatsApp
+Menampilkan hasil, memberi peringatan, dan mencatat histori.
+PLACEHOLDER: Gambar Arsitektur Sistem Detail
+Silakan ganti dengan gambar arsitektur jaringan atau topologi aktual pada saat implementasi.
+3.7 Flowchart Sistem
+Flowchart sistem menggambarkan alur proses dari pengambilan citra hingga alarm dan notifikasi. Karena flowchart dapat berubah sesuai implementasi, bagian ini disediakan sebagai placeholder yang dapat diganti dengan diagram final.
+PLACEHOLDER: Flowchart Sistem Utama
+Isi dengan flowchart mulai dari kamera menangkap citra, autentikasi node, deteksi APD, keputusan, alarm sektoral, database, dashboard, dan notifikasi.
+Alur kerja sistem yang direncanakan adalah sebagai berikut:
+Node kamera sektor mengambil gambar atau video area kerja.
+Node mengirim data beserta ID node, token, timestamp, dan informasi sektor ke server lokal.
+Server memeriksa autentikasi node dan token.
+Jika autentikasi gagal, data ditolak dan dicatat pada log keamanan.
+Jika autentikasi berhasil, server melakukan pre-processing citra.
+Model deteksi mengenali pekerja, helm, dan rompi keselamatan.
+Sistem mengklasifikasikan status kepatuhan APD.
+Jika APD lengkap, data disimpan sebagai status aman.
+Jika APD tidak lengkap, sistem mencatat pelanggaran dan mengaktifkan alarm pada sektor terkait.
+Dashboard diperbarui dan notifikasi WhatsApp dikirim ke PIC sektor.
+3.8 Perancangan Database
+Database dirancang untuk menyimpan data sektor, node perangkat, hasil deteksi, bukti gambar, log keamanan, pengguna dashboard, dan notifikasi. Struktur database dapat disesuaikan dengan DBMS yang digunakan, misalnya MySQL, PostgreSQL, atau SQLite.
+Nama Tabel
+Fungsi
+users
+Menyimpan data pengguna dashboard, role, username, password hash, dan status akun.
+sectors
+Menyimpan data sektor kerja, nama sektor, lokasi, PIC, dan status sektor.
+nodes
+Menyimpan ID node, sektor, token/API key, status online, dan alamat IP terakhir.
+detections
+Menyimpan hasil deteksi APD, waktu, sektor, confidence, status, dan path gambar.
+violations
+Menyimpan detail pelanggaran seperti jenis pelanggaran, sektor, bukti, dan status tindak lanjut.
+security_logs
+Menyimpan log token salah, node tidak dikenal, akses ilegal, dan status enkripsi.
+alarm_logs
+Menyimpan riwayat alarm sektoral yang aktif, durasi, dan sektor terkait.
+notifications
+Menyimpan status notifikasi WhatsApp yang dikirim ke PIC sektor.
+3.8.1 Rancangan Field Utama
+Tabel
+Field Utama
+users
+id_user, nama, username, password_hash, role, status, created_at
+sectors
+id_sector, nama_sector, lokasi, pic_name, pic_phone, status
+nodes
+id_node, id_sector, device_name, token_hash, ip_address, status, last_seen
+detections
+id_detection, id_node, id_sector, waktu, jumlah_person, helmet_detected, vest_detected, confidence, status_apd, image_path
+violations
+id_violation, id_detection, jenis_pelanggaran, severity, status_tindak_lanjut, created_at
+security_logs
+id_log, id_node, ip_address, event_type, description, status, created_at
+alarm_logs
+id_alarm, id_sector, id_violation, alarm_type, start_time, end_time, status
+notifications
+id_notification, id_violation, recipient, message, channel, delivery_status, sent_at
+PLACEHOLDER: Entity Relationship Diagram (ERD)
+Ganti dengan ERD final sesuai tabel dan relasi database yang dipilih.
+3.9 Perancangan Keamanan Jaringan
+Perancangan keamanan jaringan dilakukan untuk memastikan komunikasi antara node kamera, gateway, server lokal, dan dashboard berjalan aman. Setiap node memiliki ID perangkat dan token/API key. Server hanya menerima data dari node yang terdaftar pada database. Jika ada token yang salah atau ID node tidak dikenal, sistem menolak permintaan tersebut dan mencatatnya sebagai security event.
+Komunikasi data menggunakan HTTPS atau MQTT over TLS agar data tidak mudah disadap. Untuk dashboard, sistem menerapkan role access. Admin memiliki hak akses penuh, dosen dapat melihat data dan laporan, PIC sektor dapat melihat sektor masing-masing, sedangkan viewer hanya dapat melihat ringkasan.
+Akses dari luar jaringan lokal menggunakan Cloudflare Tunnel Zero Trust. Dengan cara ini, dashboard lokal dapat diakses menggunakan domain aman tanpa membuka port secara langsung. Mekanisme ini membantu mengurangi risiko serangan terhadap server lokal.
+Risiko
+Solusi Keamanan
+Node palsu mengirim data
+Autentikasi ID node, token/API key, dan whitelist device.
+Penyadapan data
+Menggunakan HTTPS atau MQTT over TLS.
+Token salah/tercuri
+Token disimpan dalam bentuk hash dan dapat dirotasi.
+Akses dashboard tidak sah
+Login, role access, dan Zero Trust Access.
+Server lokal terekspos internet
+Menggunakan Cloudflare Tunnel tanpa port forwarding langsung.
+Manipulasi data
+Validasi payload, timestamp, dan hash/checksum.
+Node offline tidak diketahui
+Heartbeat node dan monitoring last_seen.
+3.10 Metode Pengujian
+Pengujian dilakukan untuk memastikan setiap fungsi sistem berjalan sesuai rancangan. Pengujian dibagi menjadi pengujian deteksi citra, komunikasi IoT/WSN, keamanan jaringan, alarm sektoral, dashboard, notifikasi, dan akses jarak jauh.
+No
+Jenis Pengujian
+Skenario
+Indikator Berhasil
+1
+Deteksi APD
+Pekerja memakai helm dan rompi.
+Sistem menampilkan status aman.
+2
+Deteksi APD
+Pekerja tidak memakai helm.
+Sistem menampilkan pelanggaran tidak memakai helm.
+3
+Deteksi APD
+Pekerja tidak memakai rompi.
+Sistem menampilkan pelanggaran tidak memakai rompi.
+4
+Alarm sektoral
+Pelanggaran terjadi di sektor 4.
+Hanya alarm sektor 4 yang aktif.
+5
+Autentikasi node
+Node mengirim token salah.
+Server menolak data dan mencatat log.
+6
+Node tidak dikenal
+Perangkat tidak terdaftar mengirim data.
+Data ditolak dan security log tercatat.
+7
+Dashboard
+Data pelanggaran baru masuk.
+Grafik, tabel, dan histori diperbarui.
+8
+Notifikasi WhatsApp
+Pelanggaran terdeteksi.
+Pesan terkirim ke PIC sektor.
+9
+Cloudflare Tunnel
+User mengakses dashboard dari luar jaringan.
+Dashboard dapat diakses melalui domain aman setelah autentikasi.
+10
+Performa deteksi
+Beberapa gambar diuji dengan pencahayaan berbeda.
+Sistem mencatat confidence dan waktu proses.
+BAB IV
+RENCANA PELAKSANAAN
+4.1 Jadwal Kegiatan
+Jadwal kegiatan disusun dalam beberapa minggu agar pelaksanaan proyek lebih terarah. Jadwal dapat berubah sesuai kondisi perangkat, dataset, dan kebutuhan pengujian.
+No
+Kegiatan
+Minggu 1
+Minggu 2
+Minggu 3
+Minggu 4
+Minggu 5
+Minggu 6
+1
+Studi literatur dan analisis kebutuhan
+âœ“
+2
+Perancangan diagram blok dan arsitektur
+âœ“
+âœ“
+3
+Pengumpulan dataset dan skenario deteksi
+âœ“
+âœ“
+4
+Implementasi node kamera dan jaringan lokal
+âœ“
+âœ“
+5
+Implementasi model deteksi APD
+âœ“
+âœ“
+6
+Implementasi keamanan jaringan
+âœ“
+âœ“
+7
+Pembuatan dashboard dan database
+âœ“
+âœ“
+8
+Integrasi alarm sektoral dan WhatsApp
+âœ“
+âœ“
+9
+Pengujian sistem dan evaluasi
+âœ“
+âœ“
+10
+Penyusunan laporan dan presentasi
+âœ“
+âœ“
+4.2 Pembagian Tugas Kelompok
+No
+Peran
+Tugas
+1
+Ketua Proyek / Koordinator
+Mengatur pembagian tugas, jadwal, integrasi sistem, dan penyusunan laporan.
+2
+Tim IoT/WSN
+Menyiapkan node kamera, sensor tambahan, jaringan lokal, MQTT/HTTP, dan aktuator alarm.
+3
+Tim Pengolahan Citra
+Mengumpulkan dataset, melatih/menguji model, membuat deteksi APD, dan menyimpan hasil deteksi.
+4
+Tim Keamanan Jaringan
+Merancang autentikasi node, token/API key, TLS/HTTPS, logging, whitelist, dan Cloudflare Tunnel.
+5
+Tim Backend & Database
+Membuat API, database, penyimpanan gambar, histori deteksi, dan log keamanan.
+6
+Tim Dashboard & Notifikasi
+Membuat tampilan dashboard, grafik analitik, notifikasi WhatsApp, dan laporan data.
+7
+Tim Dokumentasi
+Menyusun laporan, membuat diagram tambahan, mendokumentasikan pengujian, dan menyiapkan presentasi.
+4.3 Rencana Luaran
+Prototype sistem monitoring APD per sektor dengan minimal dua sampai empat node kamera atau simulasi node.
+Dashboard monitoring berbasis web yang menampilkan status sektor, histori, grafik pelanggaran, log keamanan, dan status alarm.
+Model deteksi citra yang mampu mengenali pekerja, helm, dan rompi keselamatan.
+Alarm sektoral yang aktif berdasarkan lokasi pelanggaran.
+Notifikasi WhatsApp otomatis kepada PIC sektor.
+Dokumentasi database, arsitektur jaringan, flowchart, dan metode pengujian.
+Laporan akhir proyek dan presentasi hasil.
+PLACEHOLDER: Tampilan Dashboard Monitoring
+Ganti dengan screenshot dashboard setelah sistem dibuat. Contoh isi: kartu status sektor, grafik pelanggaran, tabel histori, dan log keamanan.
+PLACEHOLDER: Contoh Hasil Deteksi APD
+Ganti dengan gambar hasil deteksi yang berisi bounding box pekerja, helm, rompi, status APD, confidence, dan sektor.
+4.4 Rencana Anggaran Biaya / RAB
+Rencana anggaran biaya berikut bersifat estimasi dan dapat disesuaikan dengan harga perangkat yang tersedia.
+No
+Komponen
+Jumlah
+Estimasi Harga Satuan
+Estimasi Total
+1
+ESP32-CAM / kamera alternatif
+4 unit
+Rp 90.000
+Rp 360.000
+2
+Buzzer / sirine mini / speaker alarm
+4 unit
+Rp 25.000
+Rp 100.000
+3
+LED indikator dan resistor
+1 paket
+Rp 30.000
+Rp 30.000
+4
+Relay module
+4 unit
+Rp 20.000
+Rp 80.000
+5
+Sensor PIR / tombol opsional
+4 unit
+Rp 35.000
+Rp 140.000
+6
+Router / access point
+1 unit
+Rp 250.000
+Rp 250.000
+7
+Kabel jumper, breadboard, box casing
+1 paket
+Rp 150.000
+Rp 150.000
+8
+Adaptor/catu daya
+4 unit
+Rp 40.000
+Rp 160.000
+9
+Layanan WhatsApp Gateway / domain opsional
+1 paket
+Rp 100.000
+Rp 100.000
+10
+Biaya cadangan
+1 paket
+Rp 150.000
+Rp 150.000
+Total Estimasi
+Rp 1.520.000
+Catatan: Apabila laptop atau Raspberry Pi sudah tersedia, biaya server lokal tidak dimasukkan dalam estimasi. Jika menggunakan kamera webcam atau kamera IP yang sudah tersedia, biaya perangkat dapat dikurangi.
+DAFTAR PUSTAKA
+1. Gonzalez, R. C., & Woods, R. E. (2018). Digital Image Processing. Pearson.
+2. Szeliski, R. (2022). Computer Vision: Algorithms and Applications. Springer.
+3. Kurose, J. F., & Ross, K. W. (2021). Computer Networking: A Top-Down Approach. Pearson.
+4. Stallings, W. (2017). Network Security Essentials: Applications and Standards. Pearson.
+5. Tanenbaum, A. S., & Wetherall, D. J. (2021). Computer Networks. Pearson.
+6. Rose, K., Eldridge, S., & Chapin, L. (2015). The Internet of Things: An Overview. Internet Society.
+7. Redmon, J., Divvala, S., Girshick, R., & Farhadi, A. (2016). You Only Look Once: Unified, Real-Time Object Detection. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition.
+8. Cloudflare. (2024). Cloudflare Tunnel and Zero Trust Documentation. Cloudflare Docs.
+9. OpenCV. (2024). OpenCV Documentation. OpenCV.org.
+10. Eclipse Foundation. (2024). MQTT Protocol Documentation. Eclipse Mosquitto Documentation.
+LAMPIRAN
+Lampiran 1. Data Uji Citra APD
+No
+Nama File
+Kondisi APD
+Sektor
+Keterangan
+1
+uji_001.jpg
+Helm dan rompi lengkap
+Sektor 1
+Data uji aman.
+2
+uji_002.jpg
+Tanpa helm
+Sektor 2
+Data uji pelanggaran helm.
+3
+uji_003.jpg
+Tanpa rompi
+Sektor 3
+Data uji pelanggaran rompi.
+4
+uji_004.jpg
+Tanpa helm dan rompi
+Sektor 4
+Data uji pelanggaran lengkap.
+Lampiran 2. Placeholder Kode Program
+PLACEHOLDER: Kode Program Node IoT
+Tempelkan kode ESP32-CAM, MQTT/HTTP, dan kontrol alarm sektoral di sini.
+PLACEHOLDER: Kode Program Server Deteksi APD
+Tempelkan kode Python/OpenCV/YOLO untuk deteksi pekerja, helm, dan rompi di sini.
+PLACEHOLDER: Kode Program Dashboard
+Tempelkan kode backend, frontend, database query, dan notifikasi WhatsApp di sini.
+Lampiran 3. Dokumentasi Pengujian
+No
+Tanggal
+Skenario Pengujian
+Hasil
+Keterangan
+1
+Deteksi APD lengkap
+2
+Deteksi tanpa helm
+3
+Deteksi tanpa rompi
+4
+Alarm sektor 4
+5
+Token salah
+6
+Akses dashboard melalui Cloudflare Tunnel
+PLACEHOLDER: Foto Dokumentasi Rangkaian
+Ganti dengan foto rangkaian node kamera, server lokal, router, dan alarm sektoral.
+PLACEHOLDER: Screenshot Dashboard dan Log Keamanan
+Ganti dengan screenshot hasil implementasi dashboard dan log keamanan.
